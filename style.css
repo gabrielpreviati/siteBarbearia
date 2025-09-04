@@ -1,0 +1,409 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #111;
+  color: #f5f5f5;
+  line-height: 1.6;
+}
+
+/* Container padrão */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Header */
+header {
+  background: #000;
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid #d4af37; /* detalhe dourado */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.logo h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.logo span {
+  color: #d4af37; /* destaque dourado */
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+#menu li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+#menu li a:hover {
+  color: #d4af37;
+}
+
+/* Hero */
+.hero {
+  height: 90vh;
+  background: url('imagens/interiorBarbearia2.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  justify-content: center;
+  color: #fff;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background: #d4af37;
+  color: #111;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* Seções */
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title h2 {
+  font-size: 2rem;
+  color: #d4af37;
+  border-bottom: 2px solid #d4af37;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* Sobre */
+.about {
+  padding: 60px 0;
+  background: #1a1a1a;
+  text-align: center; /* Centraliza conteúdo */
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-text {
+  max-width: 700px;
+}
+
+.about-text h3 {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.about img {
+  margin: 20px auto 0; /* centraliza a imagem */
+  display: block;      /* garante que ocupe uma linha sozinha */
+  margin-top: 20px;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.6);
+}
+
+/* Serviços */
+.services {
+  padding: 60px 0;
+  background: #111;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.service-card {
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  transition: transform 0.3s;
+  border: 1px solid #333;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: #d4af37;
+}
+
+.service-icon i {
+  font-size: 2rem;
+  color: #d4af37;
+  margin-bottom: 10px;
+}
+
+.price {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #d4af37;
+}
+
+/* Galeria */
+.gallery {
+  padding: 60px 0;
+  background: #1a1a1a;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.gallery-item img {
+  width: 100%;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.gallery-item img:hover {
+  transform: scale(1.05);
+}
+
+/* Contato */
+.contact {
+  padding: 60px 0;
+  background: #111;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.contact-icon i {
+  font-size: 1.5rem;
+  color: #d4af37;
+  margin-right: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: none;
+  border-radius: 6px;
+  background: #222;
+  color: #fff;
+}
+
+.contact-form button {
+  width: 100%;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+  }
+  .mobile-menu {
+    display: block;
+    color: #fff;
+    font-size: 1.8rem;
+  }
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+}
+/* Ajuste geral das imagens */
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+/* Imagem da seção "Sobre" */
+.about img {
+  margin-top: 20px;
+  width: 100%;
+  max-width: 500px;  /* não passa disso */
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.6);
+}
+
+/* Galeria */
+.gallery-item img {
+  width: 100%;
+  height: 250px;     /* altura fixa para padronizar */
+  object-fit: cover; /* mantém proporção sem distorcer */
+  border-radius: 10px;
+}
+/* Menu mobile ativo */
+#menu.active {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 70px;
+  right: 20px;
+  background: #111;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+#menu.active li {
+  margin: 10px 0;
+}
+
+/* CONTATO */
+.contact {
+  padding: 60px 0;
+  background: #1a1a1a;
+  color: #fff;
+}
+
+.contact-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap; /* mantém responsivo no mobile */
+  gap: 40px;
+}
+
+.contact-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.contact-form {
+  flex: 1;
+  min-width: 300px;
+  background: #111;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.6);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.contact-icon {
+  font-size: 20px;
+  color: #d4af37; /* dourado */
+  margin-right: 10px;
+}
+
+.contact-text h4 {
+  margin: 0;
+  font-size: 16px;
+  color: #d4af37;
+}
+
+.contact-text p {
+  margin: 5px 0 0;
+}
+
+.contact-form h3 {
+  margin-bottom: 20px;
+  color: #d4af37;
+}
+
+.contact-form .form-group {
+  margin-bottom: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  outline: none;
+  background: #222;
+  color: #fff;
+}
+
+.contact-form button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 5px;
+  background: #d4af37;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-form button:hover {
+  background: #b38e2f;
+}
